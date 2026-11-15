@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Page 1</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&display=swap" rel="stylesheet">
+    <style>
+        /* COLOR PALETTE
+           #F5EFE0 = light paper-y beige (background)
+           #E6D9BC = sandstone, the complementary light color (nav bar, boxes)
+           #D4C49E = darker sandstone (borders and lines)
+           #FFFDF7 = near-white (form box and text fields)
+           #1A1A1A = black (text)
+           #8B1E1E = blood red (Colosseum button), #6B1414 = darker red on hover
+           #1F4E79 = classical blue (Pantheon button), #163A5A = darker blue on hover
+        */
+
+        body {
+            background-color: #F5EFE0; /* paper beige */
+            color: #1A1A1A;            /* black text */
+            margin: 0;
+            font-family: Verdana, Tahoma, sans-serif;
+            line-height: 1.6;
+        }
+
+        p, a, label { font-family: Verdana, Tahoma, sans-serif; }
+
+        h1 {
+            font-family: "Cinzel", Georgia, serif;
+            font-weight: 600;
+            font-size: 1.8rem;
+            margin-top: 0;
+        }
+
+        /* Navigation bar (links side by side on computers) */
+        nav {
+            background-color: #E6D9BC;          /* sandstone */
+            border-bottom: 1px solid #D4C49E;   /* darker sandstone */
+            padding: 12px 24px;
+        }
+        nav a {
+            color: #1A1A1A; /* black */
+            text-decoration: none;
+            font-weight: bold;
+        }
+        nav a:hover { text-decoration: underline; }
+        nav span { color: #D4C49E; margin: 0 8px; } /* darker sandstone dividers */
+
+        /* Banner: shows the whole image, never cropped */
+        header {
+            max-width: 900px;
+            margin: 24px auto 0 auto;
+            padding: 0 24px;
+        }
+        .banner {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: 1px solid #D4C49E;   /* darker sandstone */
+            border-radius: 6px;
+        }
+
+        /* Page content width */
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        /* Top section: intro + bio on the left, form on the right */
+        .top-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .left-column {
+            flex: 2;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .panel {
+            background-color: #E6D9BC;   /* sandstone */
+            border: 1px solid #D4C49E;   /* darker sandstone */
+            border-radius: 6px;
+            padding: 20px;
+        }
+        .form-panel {
+            flex: 1;
+            background-color: #FFFDF7;   /* near-white, like the wireframe */
+            border: 1px solid #D4C49E;   /* darker sandstone */
+            border-radius: 6px;
+            padding: 20px;
+        }
+
+        /* Colosseum + Pantheon buttons, each half the width */
+        .button-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .btn {
+            flex: 1;
+            text-align: center;
+            color: #FFFFFF; /* white text on the buttons */
+            text-decoration: none;
+            font-size: 1.1rem;
+            padding: 14px;
+            border-radius: 6px;
+        }
+        .btn-colosseum { background-color: #8B1E1E; }       /* blood red */
+        .btn-colosseum:hover { background-color: #6B1414; } /* darker red */
+        .btn-pantheon { background-color: #1F4E79; }        /* classical blue */
+        .btn-pantheon:hover { background-color: #163A5A; }  /* darker blue */
+        .btn:focus-visible { outline: 3px solid #1A1A1A; outline-offset: 3px; }
+
+        /* Contact form */
+        form label { font-weight: bold; font-size: 0.9rem; }
+        input[type="text"],
+        input[type="email"],
+        textarea {
+            width: 100%;
+            background-color: #FFFFFF;   /* white fields */
+            border: 1px solid #D4C49E;   /* darker sandstone */
+            border-radius: 4px;
+            padding: 8px;
+            margin-bottom: 12px;
+            font-family: Verdana, Tahoma, sans-serif;
+            box-sizing: border-box;
+        }
+        textarea { height: 100px; }
+        input[type="submit"] {
+            background-color: #1A1A1A;   /* black */
+            color: #F5EFE0;              /* paper beige text */
+            border: none;
+            border-radius: 4px;
+            padding: 8px 20px;
+            cursor: pointer;
+        }
+
+        /* Footer */
+        footer {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 24px 16px 24px;
+            text-align: center;
+            font-size: 0.8rem;
+        }
+        footer hr {
+            border: none;
+            border-top: 1px solid #D4C49E; /* darker sandstone line */
+        }
+
+        /* PHONES: screens 600px wide or smaller */
+        @media (max-width: 600px) {
+            /* Nav links stack on top of each other, on the left */
+            nav {
+                text-align: left;
+                padding: 8px 12px;
+            }
+            nav a {
+                display: block;
+                font-size: 0.85rem;
+                padding: 2px 0;
+            }
+            nav span { display: none; } /* hide the | dividers */
+
+            /* Smaller headings */
+            h1 { font-size: 1.3rem; }
+            p { font-size: 0.9rem; }
+
+            /* Less space around the edges */
+            header { padding: 0 12px; margin-top: 12px; }
+            main { padding: 12px; }
+
+            /* Form drops below intro + bio */
+            .top-row { flex-direction: column; }
+
+            /* Buttons stack too */
+            .button-row { flex-direction: column; }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <a href="page1.html">Home</a> <span>|</span>
+        <a href="page2.html">Colosseum</a> <span>|</span>
+        <a href="page3.html">Pantheon</a>
+    </nav>
+
+    <header><img src="../Media/website-banner.jpg" alt="Website Banner" class="banner"></header>
+
+    <main>
+        <div class="top-row">
+            <div class="left-column">
+                <div class="panel">
+                    <h1>Intro Paragraph</h1>
+                    <p>Content goes here.</p>
+                </div>
+                <div class="panel">
+                    <h1>Bio</h1>
+                    <p>Hello, my name is Billy Piecyk and I am going abroad to Rome next semester. This is an introduction to the popular spots that I want to visit while I'm in Rome! Enjoy!</p>
+                </div>
+            </div>
+
+            <div class="form-panel">
+                <h1>Contact Me</h1>
+                <form action="https://formspree.io/f/xkjjqdna" method="POST">
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" name="name" required>
+
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+
+                    <label for="message">Request:</label>
+                    <textarea id="message" name="message" required></textarea>
+
+                    <input type="submit" value="Send">
+                </form>
+            </div>
+        </div>
+
+        <div class="button-row">
+            <a href="page2.html" class="btn btn-colosseum">Colosseum</a>
+            <a href="page3.html" class="btn btn-pantheon">Pantheon</a>
+        </div>
+
+        <div class="panel">
+            <h1>Why Visit Rome...</h1>
+            <p>Content goes here.</p>
+        </div>
+    </main>
+
+    <footer>
+        <hr>
+        <p>&copy; 2026</p>
+    </footer>
+</body>
+
+</html>
