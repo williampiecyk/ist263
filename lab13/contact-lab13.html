@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact</title>
+    <link rel="stylesheet" href="styles-lab13.css">
+</head>
+    
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header>
+        <nav aria-label="Main">
+            <a href="index-lab13.html">Home</a> <span aria-hidden="true">|</span>
+            <a href="contact-lab13.html" class="active" aria-current="page">Contact</a> <span aria-hidden="true">|</span>
+            <a href="skills-lab13.html">Skills</a>
+        </nav>
+    </header>
+
+    <main id="main">
+        <h1>Contact</h1>
+
+        <section class="address">
+            <div>
+                <h2>Address</h2>
+                <address>
+                    Syracuse University<br>
+                    Hinds Hall 011<br>
+                    Syracuse, NY 13244
+                </address>
+            </div>
+            <div class="links">
+                <p>
+                    <a href="mailto:wpiecyk@syr.edu">Email me at wpiecyk@syr.edu</a>
+                </p>
+
+                <p>
+                    <a href="https://www.linkedin.com/in/williampiecyk" target="_blank" rel="noopener">
+                        <img src="../images/in-logo/logo-sized.png" alt="">
+                        My LinkedIn Profile (opens in a new tab)
+                    </a>
+                </p>
+            </div>
+        </section>
+
+        <section class="contact-layout">
+            <div class="contact-form">
+                <h2>Send Me a Message</h2>
+                <form action="https://formspree.io/f/mqpakkyz" method="POST">
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" name="name"><br>
+
+                    <fieldset>
+                        <legend>Select Your Grade</legend>
+                        <input type="radio" id="frosh" name="Grade" value="1">
+                        <label for="frosh">Freshman</label><br>
+                        <input type="radio" id="soph" name="Grade" value="2">
+                        <label for="soph">Sophomore</label><br>
+                        <input type="radio" id="jun" name="Grade" value="3">
+                        <label for="jun">Junior</label><br>
+                        <input type="radio" id="sen" name="Grade" value="4">
+                        <label for="sen">Senior</label><br>
+                        <input type="radio" id="old" name="Grade" value="5">
+                        <label for="old">Graduate</label>
+                    </fieldset><br>
+
+                    <label for="message">Comments:</label><br>
+                    <textarea id="message" name="message" style="width:200px; height:50px;"></textarea><br>
+                
+                    <input type="submit" value="Submit">
+                </form>
+            </div>
+            <div class="map">
+                <iframe src="https://maps.google.com/maps?q=Hinds+Hall,+Syracuse,+NY+13244&output=embed" title="Google Map showing Hinds Hall at Syracuse University"></iframe>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>
