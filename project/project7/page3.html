@@ -4,37 +4,309 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="shortcut icon" type="image/x-icon" href="../images/favicon.ico">
     <title>Pantheon</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&display=swap" rel="stylesheet">
+    <style>
+        /* COLOR PALETTE (same as Home page)
+           #F5EFE0 = light paper-y beige (background)
+           #E6D9BC = sandstone (nav bar, boxes)
+           #D4C49E = darker sandstone (borders and lines)
+           #FFFDF7 = near-white (side boxes)
+           #1A1A1A = black (text)
+           #1F4E79 = classical blue (Pantheon accent)
+        */
+
+        body {
+            background-color: #F5EFE0;
+            color: #1A1A1A;
+            margin: 0;
+            font-family: Verdana, Tahoma, sans-serif;
+            line-height: 1.6;
+        }
+
+        h1, h2 {
+            font-family: "Cinzel", Georgia, serif;
+            font-weight: 600;
+            margin-top: 0;
+        }
+        h1 { font-size: 2rem; text-align: center; margin-bottom: 20px; }
+        h2 { font-size: 1.5rem; }
+
+        /* Skip link: hidden off-screen until a keyboard user tabs to it */
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: 0;
+        }
+        .skip-link:focus {
+            left: 12px;
+            top: 12px;
+            background-color: #1A1A1A;
+            color: #F5EFE0;
+            padding: 8px 12px;
+            border-radius: 4px;
+            z-index: 100;
+        }
+
+        /* Navigation bar */
+        nav {
+            background-color: #E6D9BC;
+            border-bottom: 1px solid #D4C49E;
+            padding: 12px 24px;
+        }
+        nav a {
+            color: #1A1A1A;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        nav a:hover,
+        nav a[aria-current="page"] { text-decoration: underline; }
+        nav span { color: #D4C49E; margin: 0 8px; }
+
+        /* Banner image + photo credit */
+        header {
+            max-width: 900px;
+            margin: 24px auto 0 auto;
+            padding: 0 24px;
+        }
+        header figure { margin: 0; }
+        .banner {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: 1px solid #D4C49E;
+            border-radius: 6px;
+        }
+        figcaption {
+            font-size: 0.8rem;
+            margin-top: 6px;
+        }
+        figcaption a { color: #1A1A1A; }
+
+        /* Page content width */
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        /* Info on the left, image + facts on the right */
+        .content-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .panel {
+            background-color: #E6D9BC;
+            border: 1px solid #D4C49E;
+            border-radius: 6px;
+            padding: 20px;
+        }
+        .info { flex: 2; }
+        .side-column {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .side-box {
+            background-color: #FFFDF7;
+            border: 1px solid #D4C49E;
+            border-radius: 6px;
+            padding: 16px;
+        }
+        .side-box figure { margin: 0; }
+        .side-box img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 4px;
+        }
+
+        /* Quick facts table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+        caption {
+            font-weight: bold;
+            text-align: left;
+            margin-bottom: 8px;
+        }
+        thead th {
+            background-color: #1F4E79; /* classical blue */
+            color: #FFFFFF;
+        }
+        th, td {
+            border: 1px solid #D4C49E;
+            padding: 6px 8px;
+            text-align: left;
+            vertical-align: top;
+        }
+        tbody th { background-color: #E6D9BC; }
+
+        .tips ul { margin-bottom: 0; padding-left: 20px; }
+        .tips li { margin-bottom: 8px; }
+
+        /* Back to Home button */
+        .button-row {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        .btn {
+            background-color: #1F4E79;
+            color: #FFFFFF;
+            text-decoration: none;
+            font-size: 1.1rem;
+            padding: 14px 28px;
+            border-radius: 6px;
+        }
+        .btn:hover { background-color: #163A5A; }
+        .btn:focus-visible { outline: 3px solid #1A1A1A; outline-offset: 3px; }
+
+        /* Footer */
+        footer {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 24px 16px 24px;
+            text-align: center;
+            font-size: 0.8rem;
+        }
+        footer hr {
+            border: none;
+            border-top: 1px solid #D4C49E;
+        }
+
+        /* PHONES: screens 600px wide or smaller */
+        @media (max-width: 600px) {
+            nav { padding: 8px 12px; }
+            nav a {
+                display: block;
+                font-size: 0.85rem;
+                padding: 2px 0;
+            }
+            nav span { display: none; }
+
+            h1 { font-size: 1.5rem; }
+            h2 { font-size: 1.3rem; }
+            p, li { font-size: 0.9rem; }
+
+            header { padding: 0 12px; margin-top: 12px; }
+            main { padding: 12px; }
+
+            /* Image + facts drop below the info */
+            .content-row { flex-direction: column; }
+        }
+    </style>
 </head>
 
 <body>
-    <nav>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <nav aria-label="Main">
         <a href="page1.html">Home</a> <span>|</span>
         <a href="page2.html">Colosseum</a> <span>|</span>
-        <a href="page3.html">Pantheon</a>
+        <a href="page3.html" aria-current="page">Pantheon</a>
     </nav>
 
-    <header><img src="../Media/Pantheon.jpg" alt="Website Banner" class="banner"></header>
-    <p>“Pantheon’s façade” by ParsonsPhotographyNL via Wikimedia Commons, licensed under CC BY-SA 4.0. </p>
+    <header>
+        <figure>
+            <img src="../Media/Pantheon.jpg" alt="The front of the Pantheon in Rome, with its tall granite columns and triangular pediment" class="banner">
+            <figcaption>
+                "Pantheon's fa&ccedil;ade" by ParsonsPhotographyNL via
+                <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>, licensed under
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+            </figcaption>
+        </figure>
+    </header>
 
-    <div>
-        <div>
-            <h1>Info</h1>
-            <p>The Pantheon, located in Rome, is one of the best-preserved buildings from ancient Rome. The structure standing today was commissioned by Emperor Hadrian and built around 113-125 AD, replacing an earlier temple originally constructed by Marcus Agrippa around 27 BC (whose inscription Hadrian preserved on the façade, leading to centuries of confusion over who actually built it).</p>
-            <p>The name "Pantheon" comes from the Greek words meaning "all gods," reflecting its original purpose as a temple dedicated to all the Roman deities. Its most striking feature is its massive dome, which remains the largest unreinforced concrete dome in the world. At its center is the oculus, a circular opening about 27 feet in diameter that serves as the building's only source of natural light and ventilation — rain falls through it, draining through small holes in the sloped floor below.</p>
-            <p>The dome's design showcases extraordinary Roman engineering: its thickness decreases toward the top, and the concrete mixture used becomes progressively lighter with the addition of materials like pumice, reducing the overall weight and structural stress.</p>
-            <p>In 609 AD, the Pantheon was consecrated as a Christian church, a conversion that is largely credited with its remarkable preservation compared to other ancient Roman structures, many of which were stripped for building materials or left to decay. It continues to function as a church today.</p>
-            <p>The Pantheon also serves as a burial site for notable figures, including the Renaissance painter Raphael and several Italian kings.</p>
-            <p>Today, it remains one of the most influential buildings in architectural history, inspiring countless structures including the US Capitol and numerous other domed buildings around the world.</p>
+    <main id="main-content">
+        <h1>The Pantheon</h1>
+
+        <div class="content-row">
+            <section class="panel info">
+                <h2>Info</h2>
+                <p>The Pantheon, located in Rome, is one of the best-preserved buildings from ancient Rome. The structure standing today was commissioned by Emperor Hadrian and built around 113-125 AD, replacing an earlier temple originally constructed by Marcus Agrippa around 27 BC (whose inscription Hadrian preserved on the fa&ccedil;ade, leading to centuries of confusion over who actually built it).</p>
+                <p>The name "Pantheon" comes from the Greek words meaning "all gods," reflecting its original purpose as a temple dedicated to all the Roman deities. Its most striking feature is its massive dome, which remains the largest unreinforced concrete dome in the world. At its center is the oculus, a circular opening about 27 feet in diameter that serves as the building's only source of natural light and ventilation &mdash; rain falls through it, draining through small holes in the sloped floor below.</p>
+                <p>The dome's design showcases extraordinary Roman engineering: its thickness decreases toward the top, and the concrete mixture used becomes progressively lighter with the addition of materials like pumice, reducing the overall weight and structural stress.</p>
+                <p>In 609 AD, the Pantheon was consecrated as a Christian church, a conversion that is largely credited with its remarkable preservation compared to other ancient Roman structures, many of which were stripped for building materials or left to decay. It continues to function as a church today.</p>
+                <p>The Pantheon also serves as a burial site for notable figures, including the Renaissance painter Raphael and several Italian kings.</p>
+                <p>Today, it remains one of the most influential buildings in architectural history, inspiring countless structures including the US Capitol and numerous other domed buildings around the world.</p>
+            </section>
+
+            <aside class="side-column" aria-label="Pantheon photo and quick facts">
+                <div class="side-box">
+                    <figure>
+                        <!-- Image file: PantheonOculus.01.jpg from Wikimedia Commons,
+                             resized and saved as pantheon-oculus.jpg (under 150 KB). -->
+                        <img src="../Media/pantheon-oculus.jpg" alt="Looking up at the inside of the Pantheon's dome toward the round opening of the oculus">
+                        <figcaption>
+                            "Rome, Pantheon, Oculus" by Arnold Dekker via
+                            <a href="https://commons.wikimedia.org/wiki/File:PantheonOculus.01.jpg">Wikimedia Commons</a>, licensed under
+                            <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.
+                        </figcaption>
+                    </figure>
+                </div>
+
+                <div class="side-box">
+                    <table>
+                        <caption>Quick Facts</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Fact</th>
+                                <th scope="col">Detail</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Built</th>
+                                <td>c. 113&ndash;125 AD</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Built by</th>
+                                <td>Emperor Hadrian</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Dome width</th>
+                                <td>About 43 m (142 ft)</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Oculus</th>
+                                <td>About 8 m (27 ft) across</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Became a church</th>
+                                <td>609 AD</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Buried here</th>
+                                <td>Raphael, Kings Victor Emmanuel II and Umberto I</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </aside>
         </div>
-        <div>
-            <img src="" alt="Supporting Image?">
+
+        <section class="panel tips">
+            <h2>Tips for Visiting</h2>
+            <ul>
+                <li><strong>Check tickets first.</strong> The Pantheon now has a small entry fee, so look at the official site for current prices and hours before you go.</li>
+                <li><strong>Look up.</strong> Stand in the middle of the floor under the oculus; around midday a bright circle of sunlight moves across the inside of the dome.</li>
+                <li><strong>Be respectful.</strong> It is still a working church, so keep voices low and cover your shoulders and knees. It may close to visitors during Mass.</li>
+                <li><strong>Visit when it rains.</strong> Watching rain fall through the oculus and drain away through the floor is something you can't see anywhere else.</li>
+                <li><strong>Explore nearby.</strong> Piazza Navona and the Trevi Fountain are both a short walk away, so it fits easily into a day in the historic center.</li>
+            </ul>
+        </section>
+
+        <div class="button-row">
+            <a href="page1.html" class="btn">Back to Home</a>
         </div>
-        <div>
-            <h1>Maybe Some More Info</h1>
-            <p>Content goes here.</p>
-        </div>
-    </div>
+    </main>
 
     <footer>
         <hr>
