@@ -1,0 +1,127 @@
+.zoom-button {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: none;
+    border-radius: 6px;
+    cursor: zoom-in;
+}
+
+.zoom-button img {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.zoom-button:hover img,
+.zoom-button:focus-visible img {
+    transform: scale(1.02);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.zoom-button:focus-visible {
+    outline: 3px solid #1A1A1A;
+    outline-offset: 3px;
+}
+
+.lightbox {
+    border: none;
+    border-radius: 8px;
+    padding: 56px 16px 16px 16px;
+    max-width: min(90vw, 1000px);
+    background-color: #FFFDF7;
+    color: #1A1A1A;
+}
+
+.lightbox[open] {
+    animation: zoom-in 0.3s ease-out;
+}
+
+.lightbox::backdrop {
+    background-color: rgba(26, 26, 26, 0.85);
+    animation: fade-in 0.3s ease-out;
+}
+
+.lightbox-img {
+    display: block;
+    max-width: 100%;
+    max-height: 75vh;
+    width: auto;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 4px;
+}
+
+.lightbox-caption {
+    font-family: Verdana, Tahoma, sans-serif;
+    font-size: 0.8rem;
+    text-align: center;
+    margin: 10px 0 0 0;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background-color: #1A1A1A;
+    color: #F5EFE0;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: transform 0.25s ease;
+}
+
+.lightbox-close:hover,
+.lightbox-close:focus-visible {
+    transform: rotate(90deg);
+}
+.lightbox-close:focus-visible {
+    outline: 3px solid #8B1E1E;
+    outline-offset: 2px;
+}
+
+@keyframes zoom-in {
+    from { opacity: 0; transform: scale(0.85); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.btn {
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.btn:hover,
+.btn:focus-visible {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
