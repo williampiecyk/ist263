@@ -4,36 +4,308 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="shortcut icon" type="image/x-icon" href="../images/favicon.ico">
     <title>Colosseum</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&display=swap" rel="stylesheet">
+    <style>
+        /* COLOR PALETTE (same as Home page)
+           #F5EFE0 = light paper-y beige (background)
+           #E6D9BC = sandstone (nav bar, boxes)
+           #D4C49E = darker sandstone (borders and lines)
+           #FFFDF7 = near-white (side boxes)
+           #1A1A1A = black (text)
+           #8B1E1E = blood red (Colosseum accent)
+        */
+
+        body {
+            background-color: #F5EFE0;
+            color: #1A1A1A;
+            margin: 0;
+            font-family: Verdana, Tahoma, sans-serif;
+            line-height: 1.6;
+        }
+
+        h1, h2 {
+            font-family: "Cinzel", Georgia, serif;
+            font-weight: 600;
+            margin-top: 0;
+        }
+        h1 { font-size: 2rem; text-align: center; margin-bottom: 20px; }
+        h2 { font-size: 1.5rem; }
+
+        /* Skip link: hidden off-screen until a keyboard user tabs to it */
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: 0;
+        }
+        .skip-link:focus {
+            left: 12px;
+            top: 12px;
+            background-color: #1A1A1A;
+            color: #F5EFE0;
+            padding: 8px 12px;
+            border-radius: 4px;
+            z-index: 100;
+        }
+
+        /* Navigation bar */
+        nav {
+            background-color: #E6D9BC;
+            border-bottom: 1px solid #D4C49E;
+            padding: 12px 24px;
+        }
+        nav a {
+            color: #1A1A1A;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        nav a:hover,
+        nav a[aria-current="page"] { text-decoration: underline; }
+        nav span { color: #D4C49E; margin: 0 8px; }
+
+        /* Banner image + photo credit */
+        header {
+            max-width: 900px;
+            margin: 24px auto 0 auto;
+            padding: 0 24px;
+        }
+        header figure { margin: 0; }
+        .banner {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: 1px solid #D4C49E;
+            border-radius: 6px;
+        }
+        figcaption {
+            font-size: 0.8rem;
+            margin-top: 6px;
+        }
+        figcaption a { color: #1A1A1A; }
+
+        /* Page content width */
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        /* Info on the left, image + facts on the right */
+        .content-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .panel {
+            background-color: #E6D9BC;
+            border: 1px solid #D4C49E;
+            border-radius: 6px;
+            padding: 20px;
+        }
+        .info { flex: 2; }
+        .side-column {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .side-box {
+            background-color: #FFFDF7;
+            border: 1px solid #D4C49E;
+            border-radius: 6px;
+            padding: 16px;
+        }
+        .side-box figure { margin: 0; }
+        .side-box img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 4px;
+        }
+
+        /* Quick facts table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+        caption {
+            font-weight: bold;
+            text-align: left;
+            margin-bottom: 8px;
+        }
+        thead th {
+            background-color: #8B1E1E; /* blood red */
+            color: #FFFFFF;
+        }
+        th, td {
+            border: 1px solid #D4C49E;
+            padding: 6px 8px;
+            text-align: left;
+            vertical-align: top;
+        }
+        tbody th { background-color: #E6D9BC; }
+
+        .tips ul { margin-bottom: 0; padding-left: 20px; }
+        .tips li { margin-bottom: 8px; }
+
+        /* Back to Home button */
+        .button-row {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        .btn {
+            background-color: #8B1E1E;
+            color: #FFFFFF;
+            text-decoration: none;
+            font-size: 1.1rem;
+            padding: 14px 28px;
+            border-radius: 6px;
+        }
+        .btn:hover { background-color: #6B1414; }
+        .btn:focus-visible { outline: 3px solid #1A1A1A; outline-offset: 3px; }
+
+        /* Footer */
+        footer {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 24px 16px 24px;
+            text-align: center;
+            font-size: 0.8rem;
+        }
+        footer hr {
+            border: none;
+            border-top: 1px solid #D4C49E;
+        }
+
+        /* PHONES: screens 600px wide or smaller */
+        @media (max-width: 600px) {
+            nav { padding: 8px 12px; }
+            nav a {
+                display: block;
+                font-size: 0.85rem;
+                padding: 2px 0;
+            }
+            nav span { display: none; }
+
+            h1 { font-size: 1.5rem; }
+            h2 { font-size: 1.3rem; }
+            p, li { font-size: 0.9rem; }
+
+            header { padding: 0 12px; margin-top: 12px; }
+            main { padding: 12px; }
+
+            /* Image + facts drop below the info */
+            .content-row { flex-direction: column; }
+        }
+    </style>
 </head>
 
 <body>
-    <nav>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <nav aria-label="Main">
         <a href="page1.html">Home</a> <span>|</span>
-        <a href="page2.html">Colosseum</a> <span>|</span>
+        <a href="page2.html" aria-current="page">Colosseum</a> <span>|</span>
         <a href="page3.html">Pantheon</a>
     </nav>
 
-    <header><img src="../Media/Colosseo_2020.jpg" alt="Website Banner" class="banner"></header>
-    <p>“Looking east from the Piazza di Santa Francesca Romana, 2020” by FeaturedPics via Wikimedia Commons, licensed under CC BY-SA 4.0. </p>
+    <header>
+        <figure>
+            <img src="../Media/Colosseo_2020.jpg" alt="The Colosseum in Rome seen from the west under a blue sky" class="banner">
+            <figcaption>
+                "Looking east from the Piazza di Santa Francesca Romana, 2020" by FeaturedPics via
+                <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>, licensed under
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+            </figcaption>
+        </figure>
+    </header>
 
-    <div>
-        <div>
-            <h1>Info</h1>
-            <p>The Colosseum, originally known as the Flavian Amphitheatre, was commissioned by Emperor Vespasian around 70-72 AD and completed by his son Titus in 80 AD. Built in the heart of Rome, it stood as the largest amphitheater ever constructed, capable of holding an estimated 50,000 to 80,000 spectators.</p>
-            <p>Constructed primarily from concrete and stone, the Colosseum showcased remarkable Roman engineering, featuring a complex system of vaults, arches, and passageways that allowed for efficient crowd movement — a design that still influences stadium architecture today. Beneath the arena floor lay the hypogeum, an underground network of tunnels and chambers used to house gladiators, animals, and elaborate stage machinery for dramatic entrances.</p>
-            <p>For nearly 400 years, the Colosseum hosted a variety of public spectacles, including gladiatorial combats, animal hunts, public executions, and even mock naval battles. These events served both as entertainment and as a display of Roman power and grandeur.</p>
-            <p>The arena gradually fell out of use by the 6th century, and over the centuries it suffered damage from earthquakes, stone-robbing, and neglect. Despite this, it remained a powerful symbol of Rome.</p>
-            <p>Today, the Colosseum is one of the world's most iconic landmarks and a UNESCO World Heritage Site, drawing millions of visitors each year who come to marvel at this enduring monument to ancient Roman civilization.</p>
+    <main id="main-content">
+        <h1>The Colosseum</h1>
+
+        <div class="content-row">
+            <section class="panel info">
+                <h2>Info</h2>
+                <p>The Colosseum, originally known as the Flavian Amphitheatre, was commissioned by Emperor Vespasian around 70-72 AD and completed by his son Titus in 80 AD. Built in the heart of Rome, it stood as the largest amphitheater ever constructed, capable of holding an estimated 50,000 to 80,000 spectators.</p>
+                <p>Constructed primarily from concrete and stone, the Colosseum showcased remarkable Roman engineering, featuring a complex system of vaults, arches, and passageways that allowed for efficient crowd movement &mdash; a design that still influences stadium architecture today. Beneath the arena floor lay the hypogeum, an underground network of tunnels and chambers used to house gladiators, animals, and elaborate stage machinery for dramatic entrances.</p>
+                <p>For nearly 400 years, the Colosseum hosted a variety of public spectacles, including gladiatorial combats, animal hunts, public executions, and even mock naval battles. These events served both as entertainment and as a display of Roman power and grandeur.</p>
+                <p>The arena gradually fell out of use by the 6th century, and over the centuries it suffered damage from earthquakes, stone-robbing, and neglect. Despite this, it remained a powerful symbol of Rome.</p>
+                <p>Today, the Colosseum is one of the world's most iconic landmarks and a UNESCO World Heritage Site, drawing millions of visitors each year who come to marvel at this enduring monument to ancient Roman civilization.</p>
+            </section>
+
+            <aside class="side-column" aria-label="Colosseum photo and quick facts">
+                <div class="side-box">
+                    <figure>
+                        <!-- Image file: Colloseum-hypogeum-detail.jpg from Wikimedia Commons,
+                             resized and saved as colosseum-interior.jpg (under 150 KB). -->
+                        <img src="../Media/colosseum-interior.jpg" alt="Inside the Colosseum, looking down at the exposed tunnels of the hypogeum">
+                        <figcaption>
+                            "The hypogeum at the Colosseum" by Thelb4 via
+                            <a href="https://commons.wikimedia.org/wiki/File:Colloseum-hypogeum-detail.jpg">Wikimedia Commons</a>, licensed under
+                            <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.
+                        </figcaption>
+                    </figure>
+                </div>
+
+                <div class="side-box">
+                    <table>
+                        <caption>Quick Facts</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Fact</th>
+                                <th scope="col">Detail</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Built</th>
+                                <td>c. 70&ndash;80 AD</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Started by</th>
+                                <td>Emperor Vespasian</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Finished by</th>
+                                <td>Emperor Titus</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Seats</th>
+                                <td>About 50,000&ndash;80,000</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Height</th>
+                                <td>About 48 m (157 ft)</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Materials</th>
+                                <td>Travertine, tuff, brick, concrete</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </aside>
         </div>
-        <div>
-            <img src="" alt="Supporting Image?">
+
+        <section class="panel tips">
+            <h2>Tips for Visiting</h2>
+            <ul>
+                <li><strong>Book ahead.</strong> Tickets are timed and sell out, especially in spring and summer, so reserve online through the official site before you go.</li>
+                <li><strong>See the whole area.</strong> The standard ticket also covers the Roman Forum and Palatine Hill right next door, so plan for a half day.</li>
+                <li><strong>Getting there.</strong> Take Metro Line B to the Colosseo stop, which lets you out right across the street.</li>
+                <li><strong>Go early or late.</strong> The first and last entry times have the smallest crowds and the best light for photos.</li>
+                <li><strong>Pack light.</strong> Large bags are not allowed and there is a security check, so bring just water and your phone.</li>
+            </ul>
+        </section>
+
+        <div class="button-row">
+            <a href="page1.html" class="btn">Back to Home</a>
         </div>
-        <div>
-            <h1>Maybe Some More Info</h1>
-            <p>Content goes here.</p>
-        </div>
-    </div>
+    </main>
 
     <footer>
         <hr>
